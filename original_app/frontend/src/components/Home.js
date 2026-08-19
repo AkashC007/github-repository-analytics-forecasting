@@ -70,40 +70,6 @@ export default function Home() {
     return data.map(item => [item[0], item[1]]);
   };
 
-  // Group data by month for monthly view
-  const formatMonthlyData = (data) => {
-    if (!data || !Array.isArray(data)) return [];
-
-    const monthMap = {};
-
-    data.forEach(item => {
-      if (!item || !Array.isArray(item) || item.length < 2) return;
-
-      const dateString = item[0];
-      const count = item[1];
-
-      // Extract month from date string (assuming format contains "YYYY-MM" somewhere)
-      const monthMatch = dateString.match(/(\d{4}-\d{2})/);
-      if (monthMatch && monthMatch[1]) {
-        const monthId = monthMatch[1];
-
-        if (!monthMap[monthId]) {
-          monthMap[monthId] = {
-            monthId: monthId,
-            count: 0
-          };
-        }
-
-        monthMap[monthId].count += count;
-      }
-    });
-
-    // Convert the map to an array sorted by month
-    return Object.values(monthMap)
-      .sort((a, b) => a.monthId.localeCompare(b.monthId))
-      .map(month => [month.monthId, month.count]);
-  };
-
   // Fetch data from the Flask microservice on component load or repository/model change
   React.useEffect(() => {
     setLoading(true);
@@ -318,7 +284,7 @@ export default function Home() {
                         <img
                           style={{width: "50%"}}
                           src={githubRepoData.forecastResults.day_of_week_max_issue_created}
-                          alt={"Day of the week maximum number of issues created forecast image"}
+                          alt={"Forecast of the weekday with the most created issues"}
                           loading={"lazy"}
                         />
                       </Box>
@@ -331,7 +297,7 @@ export default function Home() {
                         <img
                           style={{width: "50%"}}
                           src={githubRepoData.forecastResults.day_of_week_max_issue_closed}
-                          alt={"Day of the week maximum number of issues closed forecast image"}
+                          alt={"Forecast of the weekday with the most closed issues"}
                           loading={"lazy"}
                         />
                       </Box>
@@ -345,7 +311,7 @@ export default function Home() {
                         <img
                           style={{width: "50%"}}
                           src={githubRepoData.forecastResults.month_of_year_max_issue_closed}
-                          alt={"Month of the year that has maximum number of issues forecast image"}
+                          alt={"Forecast of the month with the most issues"}
                           loading={"lazy"}
                         />
                       </Box>
@@ -362,7 +328,7 @@ export default function Home() {
                           <img
                             style={{width: "50%"}}
                             src={githubRepoData.forecastResults.created_at}
-                            alt={"Created issues forecast image"}
+                            alt={"Created issues forecast"}
                             loading={"lazy"}
                           />
                         </Box>
@@ -379,7 +345,7 @@ export default function Home() {
                           <img
                             style={{width: "50%"}}
                             src={githubRepoData.forecastResults.closed_at}
-                            alt={"Closed issues forecast image"}
+                            alt={"Closed issues forecast"}
                             loading={"lazy"}
                           />
                         </Box>
@@ -396,13 +362,13 @@ export default function Home() {
                           <img
                             style={{width: "50%"}}
                             src={githubRepoData.forecastResults.pull_requests}
-                            alt={"Pull requests forecast image"}
+                            alt={"Pull requests forecast"}
                             loading={"lazy"}
                           />
                         </Box>
                       </>
                     )}
-                    {githubRepoData.forecastResults.closed_at && (
+                    {githubRepoData.forecastResults.commits && (
                       <>
                         <li style={{ marginBottom: "10px" }}>
                           <Typography fontWeight={"500"}>
@@ -413,7 +379,7 @@ export default function Home() {
                           <img
                             style={{width: "50%"}}
                             src={githubRepoData.forecastResults.commits}
-                            alt={"Commits forecast image"}
+                            alt={"Commits forecast"}
                             loading={"lazy"}
                           />
                         </Box>
@@ -430,7 +396,7 @@ export default function Home() {
                           <img
                             style={{width: "50%"}}
                             src={githubRepoData.forecastResults.branches}
-                            alt={"Branches forecast image"}
+                            alt={"Branches forecast"}
                             loading={"lazy"}
                           />
                         </Box>
@@ -447,7 +413,7 @@ export default function Home() {
                           <img
                             style={{width: "50%"}}
                             src={githubRepoData.forecastResults.releases}
-                            alt={"Releases issues forecast image"}
+                            alt={"Releases forecast"}
                             loading={"lazy"}
                           />
                         </Box>
@@ -471,7 +437,7 @@ export default function Home() {
                           <img
                             style={{width: "50%"}}
                             src={githubRepoData.forecastResults.contributors}
-                            alt={"Contributors issues forecast image"}
+                            alt={"Contributors forecast"}
                             loading={"lazy"}
                           />
                         </Box>
