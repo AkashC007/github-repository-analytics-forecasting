@@ -1,0 +1,7 @@
+beautifulsoup4>=4.12
+Flask>=3.1,<4
+flask-cors>=5,<7
+pandas>=2.2
+python-dateutil>=2.9
+python-dotenv>=1.0
+requests>=2.32
