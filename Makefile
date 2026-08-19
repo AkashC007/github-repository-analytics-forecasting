@@ -1,4 +1,4 @@
-.PHONY: setup setup-all test lint benchmark benchmark-all dashboard check
+.PHONY: setup setup-all test lint benchmark benchmark-all dashboard check-original check
 
 PYTHON := .venv/bin/python
 PIP := .venv/bin/pip
@@ -28,4 +28,7 @@ benchmark-all:
 dashboard:
 	$(PYTHON) -m streamlit run app.py
 
-check: lint test benchmark
+check-original:
+	$(PYTHON) scripts/check_original_sources.py
+
+check: lint test benchmark check-original

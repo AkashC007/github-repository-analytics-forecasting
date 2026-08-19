@@ -1,0 +1,26 @@
+services:
+  model-service:
+    build: ./model-service
+    environment:
+      BASE_IMAGE_URL: http://localhost:8080/static/images
+    ports:
+      - "8080:8080"
+
+  api-service:
+    build: ./api-service
+    environment:
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      MODEL_BASE_URL: http://model-service:8080
+    depends_on:
+      - model-service
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build: ./frontend
+    environment:
+      API_PROXY_TARGET: http://api-service:5000
+    depends_on:
+      - api-service
+    ports:
+      - "3000:3000"

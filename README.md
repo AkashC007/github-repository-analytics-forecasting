@@ -7,10 +7,18 @@
 ![CI](https://github.com/AkashC007/github-repository-analytics-forecasting/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-This portfolio project turns public GitHub activity into a clean weekly time
-series, evaluates forecasting models on the same chronological holdout window,
-and exposes the results in a Streamlit dashboard. It also contains an optional
-Elasticsearch `dense_vector` integration for cross-repository issue search.
+This repository presents the project in two complementary forms:
+
+1. **[Original full-stack application](original_app/README.md)** — the React
+   dashboard, Flask GitHub API, and 1,700+ line LSTM/Prophet/SARIMAX forecasting
+   service from the academic project, sanitized and documented for public use.
+2. **Reproducible analytics package** — a focused benchmark, Streamlit
+   dashboard, tests, and optional Elasticsearch `dense_vector` integration.
+
+The cleaned analytics package turns public GitHub activity into a weekly time
+series and evaluates forecasting models on the same chronological holdout
+window. The original application shows how the models were exposed through
+microservices and consumed by an interactive React interface.
 
 The committed snapshot contains **104 weeks × 12 repositories = 1,248 weekly
 observations**. No credentials are required to reproduce the included
@@ -18,6 +26,9 @@ benchmark.
 
 ## What this demonstrates
 
+- Full-stack delivery with React, Flask, REST APIs, and Docker Compose.
+- An original forecasting service implementing LSTM, Prophet, and SARIMAX
+  across issues, pull requests, commits, branches, releases, and contributors.
 - Time-aware model evaluation with a 12-week holdout set.
 - A seasonal-naive baseline and SARIMAX model in the default, lightweight run.
 - Optional Prophet and TensorFlow LSTM adapters using the identical split and
@@ -148,6 +159,11 @@ src/github_forecasting/
 tests/                             Model, vector, and data-integrity tests
 reports/                           Generated benchmark tables and chart
 docker-compose.yml                 Local Elasticsearch service
+original_app/
+├── frontend/                      Original React dashboard
+├── api-service/                   Original Flask GitHub API
+├── model-service/                 Original LSTM/Prophet/SARIMAX service
+└── docker-compose.yml             Three-service local stack
 ```
 
 ## Limitations

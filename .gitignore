@@ -6,6 +6,10 @@ __pycache__/
 .ruff_cache/
 *.py[cod]
 *.egg-info/
+*.pem
+*service-account*.json
+gcp-key.json
+spm-assignment-*.json
 .idea/
 .vscode/
 coverage.xml
